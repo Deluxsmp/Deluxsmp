@@ -1,20 +1,1014 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>Vortex Tier</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="faPkrJxYADZd4xxawHWGw0oBQxwj5fuD6Y37qg3j">
+    <title>MCPVP | Home</title>
+    <meta name="description" content="Explore player stats, tiers, rankings, and match history on MCPVP.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MCPVP">
+<meta property="og:title" content="MCPVP | Home">
+<meta property="og:description" content="Explore player stats, tiers, rankings, and match history on MCPVP.">
+<meta property="og:url" content="https://www.mcpvp.com">
+<meta property="og:image" content="images/apple-touch-icon.png">
+<meta property="og:image:alt" content="MCPVP">
+<meta name="theme-color" content="#b1a6fd">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MCPVP | Home">
+<meta name="twitter:description" content="Explore player stats, tiers, rankings, and match history on MCPVP.">
+<meta name="twitter:image" content="images/apple-touch-icon.png">
+<meta name="twitter:image:alt" content="MCPVP">
+        <script src="js/home-motion.js" data-navigate-once=""></script>
+    <link rel="stylesheet" href="css/mcpvp.css" data-navigate-track="">
+    <link rel="stylesheet" href="css/navigation-layout.css" data-navigate-track="">
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet">
+    <style id="tier-color-palette">
+[data-tier-code="HT1"] { --tier-color: #FFDA55; }
+[data-tier-code="MT1"] { --tier-color: #E8BE3C; }
+[data-tier-code="LT1"] { --tier-color: #C4A34B; }
+[data-tier-code="HT2"] { --tier-color: #9EB3D1; }
+[data-tier-code="MT2"] { --tier-color: #91A0B7; }
+[data-tier-code="LT2"] { --tier-color: #858D9C; }
+[data-tier-code="HT3"] { --tier-color: #EB9138; }
+[data-tier-code="MT3"] { --tier-color: #D47D32; }
+[data-tier-code="LT3"] { --tier-color: #BD6B2B; }
+[data-tier-code="HT4"] { --tier-color: #9FD27F; }
+[data-tier-code="MT4"] { --tier-color: #89BD68; }
+[data-tier-code="LT4"] { --tier-color: #739F57; }
+[data-tier-code="HT5"] { --tier-color: #4974B5; }
+[data-tier-code="MT5"] { --tier-color: #385C94; }
+[data-tier-code="LT5"] { --tier-color: #284775; }
+[data-tier-code="HT6"] { --tier-color: #4C3B30; }
+[data-tier-code="MT6"] { --tier-color: #45352B; }
+[data-tier-code="LT6"] { --tier-color: #36291F; }
+[data-tier-code="ST6"] { --tier-color: #383838; }
+[data-tier-code="UNRANKED"] { --tier-color: #383838; }
+[data-tier-code].tier-color-label { color:var(--tier-color)!important; }
+[data-tier-code].kit-tile { --kit-accent:var(--tier-color)!important; }
+[data-tier-code].kit-upgrade-personal { --standing-accent:var(--tier-color)!important; }
+[data-tier-code].kit-rank-badge, [data-tier-code].kit-rank { border-color:var(--tier-color)!important; opacity:1; }
+.ranking-kit:is(:hover,.is-active) .kit-rank[data-tier-code] { box-shadow:0 0 12px color-mix(in srgb,var(--tier-color) 25%,transparent); }
+</style>
+<script src="js/tier-colors.js" defer="" data-navigate-once=""></script>
+    <!-- Livewire Styles --><style>[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #e52b42;}[x-cloak="x-cloak"],[x-cloak=""] {display: none !important;}[wire\:cloak="wire:cloak"],[wire\:cloak=""] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+    <script src="js/livewire-navigation.js"></script>
 </head>
-<body class="home-page">
-<header class="nav"><a class="logo" href="index.html">VORTEX TIER</a>
-<nav class="navlinks"><a class="active" href="index.html">Home</a><a href="rankings.html">Rankings</a><a href="gamemodes.html">Game Modes</a><a href="https://discord.com" target="_blank" rel="noopener">Discord</a></nav></header>
-<main class="home-hero">
-  <div class="live"><i></i> Server Active • LIVE</div>
-  <h1>The <b>#1 Cracked</b><br>&amp; Premium Tierlist</h1>
-  <p>Vortex Tier is the ultimate Minecraft PvP tier testing platform featuring skilled testers, accurate live leaderboards, and fierce competitive gameplay.</p>
-  <div class="actions"><a class="btn purple" href="rankings.html">⚡ View Rankings</a><a class="btn dark" href="https://discord.com" target="_blank" rel="noopener">Join Discord</a></div>
-</main>
-<footer>Vortex Tier • Minecraft PvP Rankings</footer>
+
+<body>
+
+<div x-persist="mcpvp-navigation">
+    <nav class="navbar">
+    <div class="container">
+        <div class="navbar-content">
+
+            
+            <div class="nav-left">
+                <a href="https://www.mcpvp.com" class="nav-link" wire:navigate.hover="" wire:current.exact="active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+
+
+                <a href="https://www.mcpvp.com/tiers" class="nav-link" wire:navigate.hover="" wire:current="active">
+                    <i class="fa-solid fa-crown"></i>
+                    <span>Tiers</span>
+                </a>
+
+                <a href="https://www.mcpvp.com/client" class="nav-link" wire:navigate.hover="" wire:current.exact="active">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                    <span>Client</span>
+                </a>
+
+                            </div>
+
+            <div class="nav-center">
+                <a href="https://www.mcpvp.com" class="logo" wire:navigate.hover="">
+                    <img src="images/LOGONEW.png" alt="McPvP" class="logo-img">
+                </a>
+            </div>
+
+            <div class="nav-right">
+                <a href="https://www.mcpvp.com/servers" class="nav-link" wire:navigate.hover="" wire:current="active">
+                    <i class="fa-solid fa-server" aria-hidden="true"></i>
+                    <span>Servers</span>
+                </a>
+
+                
+                                    <a href="https://www.mcpvp.com/login" class="nav-link" wire:navigate.hover="" wire:current.exact="active">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Login</span>
+                    </a>
+
+                    <a href="https://www.mcpvp.com/register" class="btn-signin" wire:navigate.hover="" wire:current.exact="active">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Register</span>
+                    </a>
+                
+            </div>
+        </div>
+    </div>
+
+        <div class="search-container" data-navigation-search="">
+        <div class="search-wrapper">
+            <form action="https://www.mcpvp.com/search" method="GET" class="search-form" role="search">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="search" name="q" value="" placeholder="Search..." class="search-input" aria-label="Search players" maxlength="64">
+                <input type="hidden" name="sort" value="relevance">
+            </form>
+        </div>
+    </div>
+
+</nav>
+</div>
+
+<main data-navigation-search-value="" id="mcpvp-page" class="mcpvp-page-transition" tabindex="-1">
+        <script>window.MCPVPHomeMotion?.prepare();</script>
+    <div class="home-section">
+
+        <div class="container">
+
+            <div class="home-well">
+
+                
+                <section class="home-top-countdown" data-home-top-countdown="" data-target="2026-08-23T11:00:00-04:00" aria-label="Countdown until Top Players return" hidden="">
+                    <div class="home-top-countdown__glow" aria-hidden="true"></div>
+
+                    <img src="images/LOGONEW.png" alt="MCPVP" class="home-top-countdown__logo" width="3007" height="831">
+
+                    <div class="home-top-countdown__timer" role="timer" aria-label="Time remaining until Top Players return at 11:00 AM Eastern Time">
+                        <div class="home-top-countdown__unit">
+                            <span class="home-top-countdown__value" data-home-countdown-value="days">00</span>
+                            <span class="home-top-countdown__label">Days</span>
+                        </div>
+                        <div class="home-top-countdown__unit">
+                            <span class="home-top-countdown__value" data-home-countdown-value="hours">00</span>
+                            <span class="home-top-countdown__label">Hours</span>
+                        </div>
+                        <div class="home-top-countdown__unit">
+                            <span class="home-top-countdown__value" data-home-countdown-value="minutes">00</span>
+                            <span class="home-top-countdown__label">Minutes</span>
+                        </div>
+                        <div class="home-top-countdown__unit">
+                            <span class="home-top-countdown__value" data-home-countdown-value="seconds">00</span>
+                            <span class="home-top-countdown__label">Seconds</span>
+                        </div>
+                    </div>
+
+                    <p class="home-top-countdown__date">Sunday · August 23 · 11:00 AM EST</p>
+                </section>
+                <p class="home-top-countdown__announcement" data-home-countdown-announcement="" aria-live="polite"></p>
+
+                <section class="top-players" data-home-top-players="">
+                    <h2 class="top-players-title">Top Players</h2>
+
+                    
+                    <div class="home-leaderboard-panels">
+                                                                    <div id="home-leaderboard-beta" class="home-leaderboard-panel" data-home-leaderboard-panel="beta">
+                    <div class="podium">
+                        <div class="podium-ambience" aria-hidden="true">
+                            <img src="images/podium-laurel.avif" alt="" width="442" height="703" class="podium-laurel podium-laurel--left" draggable="false">
+                            <img src="images/podium-laurel.avif" alt="" width="442" height="703" class="podium-laurel podium-laurel--right" draggable="false">
+
+                            <span class="podium-particle-field podium-particle-field--left">
+                                <img src="images/podium-particles-left.avif" alt="" width="580" height="584" draggable="false">
+                            </span>
+                            <span class="podium-particle-field podium-particle-field--right">
+                                <img src="images/podium-particles-right.avif" alt="" width="668" height="512" draggable="false">
+                            </span>
+                        </div>
+
+                                                                                
+                            
+                            <a href="https://www.mcpvp.com/@XTki4ler" class="podium-card second" aria-label="View XTki4ler's profile, rank 2" wire:navigate.hover="">
+                                <div class="podium-name ">XTki4ler</div>
+                                <img src="https://visage.surgeplay.com/bust/160/6200f2be3348458583e9d259f02c0b74" alt="XTki4ler" class="podium-avatar" data-skin-url="https://api.mcheads.org/skin/6200f2be3348458583e9d259f02c0b74">
+                            <div class="podium-place">2</div>
+                        </a>
+                                                                            
+                            
+                            <a href="https://www.mcpvp.com/@JokingDK" class="podium-card first" aria-label="View JokingDK's profile, rank 1" wire:navigate.hover="">
+                                <div class="podium-name ">JokingDK</div>
+                                <img src="https://visage.surgeplay.com/bust/160/1246a0ec662b45debb0bd68cb1cce800" alt="JokingDK" class="podium-avatar" data-skin-url="https://api.mcheads.org/skin/1246a0ec662b45debb0bd68cb1cce800" data-crop-ratio="0.75">
+                            <div class="podium-place">1</div>
+                        </a>
+                                                                            
+                            
+                            <a href="https://www.mcpvp.com/@Provok" class="podium-card third" aria-label="View Provok's profile, rank 3" wire:navigate.hover="">
+                                <div class="podium-name ">Provok</div>
+                                <img src="https://visage.surgeplay.com/bust/160/c8d94802bd6141d0ab4a45379695242d" alt="Provok" class="podium-avatar" data-skin-url="https://api.mcheads.org/skin/c8d94802bd6141d0ab4a45379695242d">
+                            <div class="podium-place">3</div>
+                        </a>
+                                    </div>
+                <div class="podium-spacer" aria-hidden="true"></div>
+
+                    <ol class="top-list">
+                                                                                <li class="top-list-item">
+                                <span class="rank">4</span>
+                                <img src="https://visage.surgeplay.com/bust/80/1eb1e10da62e4414b55455b45f3bcc3d" alt="JaidenCrits" class="avatar" data-skin-url="https://api.mcheads.org/skin/1eb1e10da62e4414b55455b45f3bcc3d">
+                                <a href="https://www.mcpvp.com/@JaidenCrits" class="name" wire:navigate.hover="">JaidenCrits</a>
+                                <span class="points">
+                                    <span class="overall-tier tier-color-label" data-tier-code="MT2" style="color: #91A0B7" title="Overall tier: MT2">MT2</span>
+                                    <span>200.5 Points</span>
+                                </span>
+                            </li>
+                                                                                <li class="top-list-item">
+                                <span class="rank">5</span>
+                                <img src="https://visage.surgeplay.com/bust/80/4245d301d6e84268bc4cdc88270e0fcb" alt="Spawnplayer" class="avatar" data-skin-url="https://api.mcheads.org/skin/4245d301d6e84268bc4cdc88270e0fcb">
+                                <a href="https://www.mcpvp.com/@Spawnplayer" class="name" wire:navigate.hover="">Spawnplayer</a>
+                                <span class="points">
+                                    <span class="overall-tier tier-color-label" data-tier-code="LT2" style="color: #858D9C" title="Overall tier: LT2">LT2</span>
+                                    <span>192 Points</span>
+                                </span>
+                            </li>
+                                            </ol>
+
+                        </div>
+                                                                    <div id="home-leaderboard-legacy" class="home-leaderboard-panel" data-home-leaderboard-panel="legacy" hidden="">
+                    <div class="podium">
+                        <div class="podium-ambience" aria-hidden="true">
+                            <img src="images/podium-laurel.avif" alt="" width="442" height="703" class="podium-laurel podium-laurel--left" draggable="false">
+                            <img src="images/podium-laurel.avif" alt="" width="442" height="703" class="podium-laurel podium-laurel--right" draggable="false">
+
+                            <span class="podium-particle-field podium-particle-field--left">
+                                <img src="images/podium-particles-left.avif" alt="" width="580" height="584" draggable="false">
+                            </span>
+                            <span class="podium-particle-field podium-particle-field--right">
+                                <img src="images/podium-particles-right.avif" alt="" width="668" height="512" draggable="false">
+                            </span>
+                        </div>
+
+                                                                                
+                            
+                            <a href="https://www.mcpvp.com/@coldified" class="podium-card second" aria-label="View coldified's profile, rank 2" wire:navigate.hover="">
+                                <div class="podium-name ">coldified</div>
+                                <img src="https://visage.surgeplay.com/bust/160/7e8a77cadaf14224ae1d2df8bab1eccb" alt="coldified" class="podium-avatar" data-skin-url="https://api.mcheads.org/skin/7e8a77cadaf14224ae1d2df8bab1eccb">
+                            <div class="podium-place">2</div>
+                        </a>
+                                                                            
+                            
+                            <a href="https://www.mcpvp.com/@ItzRealMe" class="podium-card first" aria-label="View ItzRealMe's profile, rank 1" wire:navigate.hover="">
+                                <div class="podium-name ">ItzRealMe</div>
+                                <img src="https://visage.surgeplay.com/bust/160/06ec3577329945fabbdf613b1f86c8ab" alt="ItzRealMe" class="podium-avatar" data-skin-url="https://api.mcheads.org/skin/06ec3577329945fabbdf613b1f86c8ab" data-crop-ratio="0.75">
+                            <div class="podium-place">1</div>
+                        </a>
+                                                                            
+                            
+                            <a href="https://www.mcpvp.com/@Swight" class="podium-card third" aria-label="View Swight's profile, rank 3" wire:navigate.hover="">
+                                <div class="podium-name ">Swight</div>
+                                <img src="https://visage.surgeplay.com/bust/160/ebd7af32759e41e2b2279eeb8576d609" alt="Swight" class="podium-avatar" data-skin-url="https://api.mcheads.org/skin/ebd7af32759e41e2b2279eeb8576d609">
+                            <div class="podium-place">3</div>
+                        </a>
+                                    </div>
+                <div class="podium-spacer" aria-hidden="true"></div>
+
+                    <ol class="top-list">
+                                                                                <li class="top-list-item">
+                                <span class="rank">4</span>
+                                <img src="https://visage.surgeplay.com/bust/80/653bb064799a4bc7983583cce16ddd83" alt="BlvckWlf" class="avatar" data-skin-url="https://api.mcheads.org/skin/653bb064799a4bc7983583cce16ddd83">
+                                <a href="https://www.mcpvp.com/@BlvckWlf" class="name" wire:navigate.hover="">BlvckWlf</a>
+                                <span class="points">
+                                    <span class="overall-tier tier-color-label" data-tier-code="MT2" style="color: #91A0B7" title="Overall tier: MT2">MT2</span>
+                                    <span>226 Points</span>
+                                </span>
+                            </li>
+                                                                                <li class="top-list-item">
+                                <span class="rank">5</span>
+                                <img src="https://visage.surgeplay.com/bust/80/f4aa6afad90c4dd297b2ed453b8c99fe" alt="Kylaz" class="avatar" data-skin-url="https://api.mcheads.org/skin/f4aa6afad90c4dd297b2ed453b8c99fe">
+                                <a href="https://www.mcpvp.com/@Kylaz" class="name" wire:navigate.hover="">Kylaz</a>
+                                <span class="points">
+                                    <span class="overall-tier tier-color-label" data-tier-code="MT2" style="color: #91A0B7" title="Overall tier: MT2">MT2</span>
+                                    <span>226 Points</span>
+                                </span>
+                            </li>
+                                            </ol>
+
+                        </div>
+                                        </div>
+
+                    <div class="leaderboard-wrap">
+                        <div class="home-leaderboard-switch" role="group" aria-label="Top players leaderboard version">
+                            <button type="button" class="home-leaderboard-switch__option is-active" data-home-leaderboard-version="beta" aria-controls="home-leaderboard-beta" aria-pressed="true">BETA</button>
+                            <button type="button" class="home-leaderboard-switch__option" data-home-leaderboard-version="legacy" aria-controls="home-leaderboard-legacy" aria-pressed="false">LEGACY</button>
+                        </div>
+                        <a href="https://www.mcpvp.com/tiers" class="leaderboard-link" data-home-leaderboard-link="" data-beta-url="https://www.mcpvp.com/tiers" data-legacy-url="https://www.mcpvp.com/tiers?version=legacy" wire:navigate.hover="">Full Leaderboard <i class="fa-solid fa-caret-right"></i></a>
+                    </div>
+                </section>
+
+                <div class="home-well__divider" aria-hidden="true"></div>
+
+            <section class="client-download" aria-label="Download the official MCPVP client">
+                <a href="https://www.mcpvp.com/client" class="client-download__banner" data-client-download="" data-client-texture="/images/mcpvp-client-texture.png" wire:navigate.hover="" aria-label="Download the official MCPVP client">
+                    <span class="client-download__content" aria-hidden="true">
+                        <span class="client-download__lockup">
+                            <span class="client-download__own-slot">
+                                <img src="images/mcpvp-own-logo.png" alt="" class="client-download__own-logo">
+                            </span>
+                            <span class="client-download__times">X</span>
+                            <span class="client-download__mcpvp-slot">
+                                <img src="images/mcpvp-client-logo.png" alt="" class="client-download__mcpvp-logo">
+                            </span>
+                        </span>
+
+                        <span class="client-download__copy">Download The Official McPvP Client</span>
+                    </span>
+
+                    <span class="client-download__pixels" aria-hidden="true">
+                        <canvas class="client-download__pixels-canvas"></canvas>
+                    </span>
+                    <span class="client-download__liquid" aria-hidden="true">
+                        <canvas class="client-download__liquid-canvas"></canvas>
+                    </span>
+                </a>
+            </section>
+
+            <div class="home-well__divider" aria-hidden="true"></div>
+
+            <section class="live-matches" aria-labelledby="live-matches-title">
+                <div class="matches-header">
+                    <h2 id="live-matches-title" class="servers-title">Live Matches</h2>
+
+                    <div class="matches-colheads" aria-hidden="true">
+                        <span class="head players">Players</span>
+                        <span class="head kit">Kit</span>
+                        <span class="head result">Result</span>
+                    </div>
+                </div>
+
+                
+                <ul class="matches-list">
+                                                                    <li class="match-row">
+                            <div class="col server">
+                                <span class="swords match-server-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-server"></i>
+                                                                            <img src="data:image/png;base64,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" alt="" width="28" height="28">
+                                                                    </span>
+                                <a href="https://www.mcpvp.com/server/mcpvp" class="server-name" wire:navigate.hover="">MCPVP</a>
+                            </div>
+
+                            <div class="col players">
+                                <a href="https://www.mcpvp.com/@fangedup" class="player winner" wire:navigate.hover=""><span class="match-player-name">fangedup</span><span class="match-player-tier tier-color-label" data-tier-code="HT4" title="Early Game tier">HT4</span></a>
+                                <span class="vs">vs</span>
+                                <a href="https://www.mcpvp.com/@_Zoro_Roronoa_" class="player loser" wire:navigate.hover=""><span class="match-player-name">_Zoro_Roronoa_</span><span class="match-player-tier tier-color-label" data-tier-code="MT6" title="Early Game tier">MT6</span></a>
+                            </div>
+
+                            <div class="col kit">
+                                <div class="kit-icon-wrap" data-title="Early Game">
+                                    <img class="kit-icon" src="images/early.png" alt="Early Game kit">
+                                </div>
+                            </div>
+
+                            <div class="col result">
+                                <span class="score">2 - 0</span>
+                            </div>
+                        </li>
+                                                                    <li class="match-row">
+                            <div class="col server">
+                                <span class="swords match-server-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-server"></i>
+                                                                            <img src="data:image/png;base64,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" alt="" width="28" height="28">
+                                                                    </span>
+                                <a href="https://www.mcpvp.com/server/mcpvp" class="server-name" wire:navigate.hover="">MCPVP</a>
+                            </div>
+
+                            <div class="col players">
+                                <a href="https://www.mcpvp.com/@SuperiorBull325" class="player winner" wire:navigate.hover=""><span class="match-player-name">SuperiorBull325</span><span class="match-player-tier tier-color-label" data-tier-code="MT3" title="Spear tier">MT3</span></a>
+                                <span class="vs">vs</span>
+                                <a href="https://www.mcpvp.com/@cubba_mc" class="player loser" wire:navigate.hover=""><span class="match-player-name">cubba_mc</span><span class="match-player-tier tier-color-label" data-tier-code="LT3" title="Spear tier">LT3</span></a>
+                            </div>
+
+                            <div class="col kit">
+                                <div class="kit-icon-wrap" data-title="Spear">
+                                    <img class="kit-icon" src="images/spear.png" alt="Spear kit">
+                                </div>
+                            </div>
+
+                            <div class="col result">
+                                <span class="score">1 - 0</span>
+                            </div>
+                        </li>
+                                                                    <li class="match-row">
+                            <div class="col server">
+                                <span class="swords match-server-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-server"></i>
+                                                                            <img src="data:image/png;base64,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" alt="" width="28" height="28">
+                                                                    </span>
+                                <a href="https://www.mcpvp.com/server/mcpvp" class="server-name" wire:navigate.hover="">MCPVP</a>
+                            </div>
+
+                            <div class="col players">
+                                <a href="https://www.mcpvp.com/@.WeePlains5639" class="player winner" wire:navigate.hover=""><span class="match-player-name">.WeePlains5639</span><span class="match-player-tier is-unranked" title="UHC tier">Unranked</span></a>
+                                <span class="vs">vs</span>
+                                <a href="https://www.mcpvp.com/@leonderd" class="player loser" wire:navigate.hover=""><span class="match-player-name">leonderd</span><span class="match-player-tier is-unranked" title="UHC tier">Unranked</span></a>
+                            </div>
+
+                            <div class="col kit">
+                                <div class="kit-icon-wrap" data-title="UHC">
+                                    <img class="kit-icon" src="images/question.png" alt="UHC kit">
+                                </div>
+                            </div>
+
+                            <div class="col result">
+                                <span class="score">2 - 0</span>
+                            </div>
+                        </li>
+                                                                    <li class="match-row">
+                            <div class="col server">
+                                <span class="swords match-server-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-server"></i>
+                                                                            <img src="data:image/png;base64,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" alt="" width="28" height="28">
+                                                                    </span>
+                                <a href="https://www.mcpvp.com/server/mcpvp" class="server-name" wire:navigate.hover="">MCPVP</a>
+                            </div>
+
+                            <div class="col players">
+                                <a href="https://www.mcpvp.com/@Helloxx_" class="player winner" wire:navigate.hover=""><span class="match-player-name">Helloxx_</span><span class="match-player-tier tier-color-label" data-tier-code="HT4" title="Mace tier">HT4</span></a>
+                                <span class="vs">vs</span>
+                                <a href="https://www.mcpvp.com/@Icover_" class="player loser" wire:navigate.hover=""><span class="match-player-name">Icover_</span><span class="match-player-tier tier-color-label" data-tier-code="LT4" title="Mace tier">LT4</span></a>
+                            </div>
+
+                            <div class="col kit">
+                                <div class="kit-icon-wrap" data-title="Mace">
+                                    <img class="kit-icon" src="images/mace.png" alt="Mace kit">
+                                </div>
+                            </div>
+
+                            <div class="col result">
+                                <span class="score">1 - 0</span>
+                            </div>
+                        </li>
+                                                                    <li class="match-row">
+                            <div class="col server">
+                                <span class="swords match-server-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-server"></i>
+                                                                            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAKTElEQVR4Xu1YCVSU1xUeNRrjLo4zCsPgMMMwG7MCww6KEIn7gtFoNWpiTUxazbGnaU/aTBNPbTSxVWuOWJNUFBcUDSIuqEGjLDZADCiiqDAzMICyDTsDzOu9P/8PiErNSU5Pe87/nXP/99737rtz730rcDgsWLBgwYIFCxYsWLBgwYIFCxYsWLBgwYLFoP7EQCCEPLc+eU7bP7feT0L/APu3GQA/BGTw8/L9AcEMJpyIFzhPD6qHw6BRzwT6Pb0/F8DRF0CGPYV/mlMUoG9Eeno6Oj4gSr76ajg4P7w/3x+YiPvjPcdi2b+vP7r1qKT9NPQNsK2t7R9Op9MK8q+uri5Lc3PzL2mdF7EE7lOQUujPczgchVVVVfPofiOOAbkBkgPyHUgh6BwtLi6mxtYq/T9v4CruNfGV3zfylfmNPGUelDnYbuApv73P9ZqFejU8WWA9X5HdxFcV2PmKkmwX0ceMf5V8hfH2BMkurNfzVOI6vjIdbBQ3UjYVBVTJU+QyArZvl0/0vgpOjqP8fFZimWVaVlY2AQK8S2hAAD/00XGBoJqZvurq6i3Id3Z2LmW4p6HT4Si2Vle7oW6DxHCTTNaQjkkqgiVx1XYL1B18FYHgzoHaBAwOklKPfXkunt8xPjTzVWuIq44UuEhum4aNVz3ieo+GJFE2cfzjNtWETPIhtTw52TuaK6Vi4HCGMLaeAOmd5c9o31vwU1NTE4g8BLqK5pvwY7FYliAPSbmKbSjbWlpaTsGq2dfY2BgHycsFuh378nNz30HdBk3wcXSqnqdwWLjeyY8myvdV8RRxdTxFXhsmZZKanBgt+A3qgs5ZDKhoglc5NLnIQbA7cDzy97nSDymbPOVWHAez7azmyTMe8uS7qyfK/1bLU2Q5wGYNJCBplHsY6qYPtGXAT6oTAkmiA6VmG7bFp3T/BZpvw095efka5CExKdhub28niYmJ3ow9aJtofZKelrYOObtP4Bl01jZRRgzDhskYXUjAhzhjsGzJ16MEv0IOAojDQM1cb6dpKNcXuXpY8pgAO+gVc2UR1Fi+8mMqKSB3uNL3GJs1fPkbaLOJpyTHRk5ehtyAZwb4SS0PSMBFdBpKavY6OjoKKisrRVBtpeNx4KekpGQV6kMCzmDbbreTI0eOBNC2BsMWkdXV1c2BRM25lJTkgbxdqE5Gp6wTvcnvOSPVzG/X8ZR/RL6FryQnx7htQK6Gr9zYHYCCHBjpupQaz1OUY6BmrrT+vZdc3JGrnah8h0lA1jjRTsbmI64s3AlcB2yNoyMn/w65HI5hKNP/BAh9GELguHQRXfiBdkt7W9s5mkN04KeoqOiJBMTHx1Mz9ayboVygOdniYSAlArUzc7J8vsVT63fXQ73Q6q45Xy3Ukkp3DTkyTvgu6pa6qWbWu2tJi1BHkl2mmMgU7bhKGNcM7UyeFM8m6tyCmX4VA8UE3HARn745Tqqx85Qr4CD9AhLq6IQEJI8S/B11n7kCCB08lEMgYOoQhCVcBPs4vzdu2PxNTQXQX4v13Nzc13HM0xIAW+Gxw4Z5tNyS+J60ygJJodTfgXLf20iq5MGkXB5E7gFfBWUcT0SdAdkSneK2l19bFfAprrKEPJEuzCwNIBapkRyd7HWIsV3mpo5sgEQ9Emi6bG5q50OBmnQJ9cQJibZDssgUP3Jmgiiz24/Ypx+ChL4F4MAbAwHaMCCon2toaFhNx94BB5yjtLR0E+YBiaysrJU4pm8CEhIS/Gl7Q2pra8dC+XJra2t80a1bc5HPCJye8oM2nGSoQxx5UGb6BJM0ubE1RWqoSBJr8r4QyL55fyx/GuoelBjHZKmCrHd1ESRFostM9TJ8UKAJI7mqYLJ9kphKEqJQYtA/EPuSe2KD8z6UNi9/csfTt7NIbCi/I9Jn3ZmiO3Rikhe1Wp/5ekSHsYQT3BXq9RhQYWFhGlD4OKrEdnZ2dirs6XCsIzIyMl7HMXBGUAmA1UF27NihYmy2d3S8z+gW3LhBHYKnp81KTQ+MJin+U8lhTdAHn02RB6znuuEVNYYZh0ikZ+qsb0RmJuh/rQu1JWmCs9ON08kpbQj59UheFKObITGI8+QB7QXKIHLd278+zVO39IqXXh7naRjba3GA4BHMnoUZlxH66rp8+XIqclDdim2oRkMRxQR19erV1dgPK+Ystp1dXe2wZa47OzvTQM7C4fGAsXXz+/z1qHsoZt7JpKkzyZeB07uWC8SSHgdokNjYIeioKaJ7rx4OiYo/Ff4KORoS1XI4OKojMfRlskcf3OLK4VAHIOKiyshP14bWZ+sjyDlVoB2oET0GOd37fsDrD0HoKxCWuZEJMDk5+SByzfX1+oupqWW03kqqs6uLXLt2bTFync3NqRTnoC6HXnQ54SJtIfcKCsiVS5eoe/jzGXMzjs1eTPaGzyAbRrtR74s4g2EoPTs9M4QclnvDY/50KmYh2R85i5KjM+aTbfqgYuwjfV6wKX5T718IjCLH9aFk82RP6hzqY/c/A4xRPwh3/gzG/4MHD1JPUNPatSO2bdpkxHqz2dp9t9ubSOGZ8/+kxjaRSRUFN/dnJJ0syTiUmJcRn3D90t4vv03dufvy4U+2pv0h+hVq7K6YBcHbwqPPbw+eeuETbcA3Js5o6h1wRiJ5EWeJEZwt5LBvT2hU5O6gyLxdxvDcnf7hN7cbQppMYiX1u0ySEoKmeSQGR1UdD5tBDgRGkg2c0VRi36VtPBeYBEA5j0nA5WNJeNU8dmrmHTwSk7M/4aN7R04sydqzb/afV6yY0Lf/v4ARJhDcKjmQgEyB4KV4bfBf4/3C7QeCo0jS9Dlkiy7wGqMcO9DTlwHEOojQt0BDXd1p0tpKagqL8q/GJ+yfw+G49td/AjD+4e7do+wbN7rUrlgrrJkbq6iInO1XERoTbguMnGFRBM21CjQLKoTaWJuHflmFSLcC6ittbppfVAm0y8rd1UvL3FSLbQLN/DIP7cxyoW66WWgIsXkY9KVeAXKbMkRo9gkZT0ymAfexSSgN2aLyNW3WBd3ZIJKdcuk9WAfeBpgALOFQG3/l4sX1Oz/6i6afyqB8cMBsjDZYI+cst4XFbLb5TUuwqUOv2KTGwgqRobJiir71kchAGj30pB0E72EC9zDx8O0WoaFX3PWPi0DXK+4oyOuIE6QdpBHu+IfwQIKktcDvVFSI/fKrpP5nK2UBeyt8wn5r1YQtsBmie57ViDfGC9SvDR/ryfjft++5kROXg9sCBw++6T9V8yAoZlGpf/Qaiyr0rVK58e0Sb/91ZqnfmxYvv1Vmse8Ks0i/3OLpu7RE7LvELNEvNosMsWaR7yIUq6fvwlJKdI8LvgL7SJlQvcjs5hNbJvSJtbhrXrW4q5dYBT6vWYWa5WZYNRYPzWqrUPumxdOwziLxe9siD3qrxCdk1T1txLxMnwgZB24Pk8nU90/eHxc8Xoco/Yz8v2EQvfd/XPADgXBMgwlkFw+e/0VJx5l/1j87WLBgwYIFCxYsWLBgwYIFCxYsWLBgwYIFh/NvNUb7qwojctIAAAAASUVORK5CYII=" alt="" width="28" height="28">
+                                                                    </span>
+                                <a href="https://www.mcpvp.com/server/mcpvp" class="server-name" wire:navigate.hover="">MCPVP</a>
+                            </div>
+
+                            <div class="col players">
+                                <a href="https://www.mcpvp.com/@YKP0PZ" class="player winner" wire:navigate.hover=""><span class="match-player-name">YKP0PZ</span><span class="match-player-tier tier-color-label" data-tier-code="LT3" title="Spear tier">LT3</span></a>
+                                <span class="vs">vs</span>
+                                <a href="https://www.mcpvp.com/@EXP3CTAT1ONS" class="player loser" wire:navigate.hover=""><span class="match-player-name">EXP3CTAT1ONS</span><span class="match-player-tier tier-color-label" data-tier-code="LT4" title="Spear tier">LT4</span></a>
+                            </div>
+
+                            <div class="col kit">
+                                <div class="kit-icon-wrap" data-title="Spear">
+                                    <img class="kit-icon" src="images/spear.png" alt="Spear kit">
+                                </div>
+                            </div>
+
+                            <div class="col result">
+                                <span class="score">1 - 0</span>
+                            </div>
+                        </li>
+                                                                    <li class="match-row">
+                            <div class="col server">
+                                <span class="swords match-server-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-server"></i>
+                                                                            <img src="data:image/png;base64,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" alt="" width="28" height="28">
+                                                                    </span>
+                                <a href="https://www.mcpvp.com/server/mcpvp" class="server-name" wire:navigate.hover="">MCPVP</a>
+                            </div>
+
+                            <div class="col players">
+                                <a href="https://www.mcpvp.com/@zVietXD" class="player winner" wire:navigate.hover=""><span class="match-player-name">zVietXD</span><span class="match-player-tier tier-color-label" data-tier-code="HT4" title="End Game tier">HT4</span></a>
+                                <span class="vs">vs</span>
+                                <a href="https://www.mcpvp.com/@DrOinon" class="player loser" wire:navigate.hover=""><span class="match-player-name">DrOinon</span><span class="match-player-tier tier-color-label" data-tier-code="HT4" title="End Game tier">HT4</span></a>
+                            </div>
+
+                            <div class="col kit">
+                                <div class="kit-icon-wrap" data-title="End Game">
+                                    <img class="kit-icon" src="images/crystal.png" alt="End Game kit">
+                                </div>
+                            </div>
+
+                            <div class="col result">
+                                <span class="score">5 - 3</span>
+                            </div>
+                        </li>
+                                                                    <li class="match-row">
+                            <div class="col server">
+                                <span class="swords match-server-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-server"></i>
+                                                                            <img src="data:image/png;base64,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" alt="" width="28" height="28">
+                                                                    </span>
+                                <a href="https://www.mcpvp.com/server/mcpvp" class="server-name" wire:navigate.hover="">MCPVP</a>
+                            </div>
+
+                            <div class="col players">
+                                <a href="https://www.mcpvp.com/@frogjamm" class="player winner" wire:navigate.hover=""><span class="match-player-name">frogjamm</span><span class="match-player-tier is-unranked" title="Shield tier">Unranked</span></a>
+                                <span class="vs">vs</span>
+                                <a href="https://www.mcpvp.com/@HugeTinyPeanut" class="player loser" wire:navigate.hover=""><span class="match-player-name">HugeTinyPeanut</span><span class="match-player-tier is-unranked" title="Shield tier">Unranked</span></a>
+                            </div>
+
+                            <div class="col kit">
+                                <div class="kit-icon-wrap" data-title="Shield">
+                                    <img class="kit-icon" src="images/shield-front.svg" alt="Shield kit">
+                                </div>
+                            </div>
+
+                            <div class="col result">
+                                <span class="score">2 - 1</span>
+                            </div>
+                        </li>
+                                                                    <li class="match-row">
+                            <div class="col server">
+                                <span class="swords match-server-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-server"></i>
+                                                                            <img src="data:image/png;base64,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" alt="" width="28" height="28">
+                                                                    </span>
+                                <a href="https://www.mcpvp.com/server/mcpvp" class="server-name" wire:navigate.hover="">MCPVP</a>
+                            </div>
+
+                            <div class="col players">
+                                <a href="https://www.mcpvp.com/@Woodays" class="player winner" wire:navigate.hover=""><span class="match-player-name">Woodays</span><span class="match-player-tier tier-color-label" data-tier-code="MT4" title="Sword tier">MT4</span></a>
+                                <span class="vs">vs</span>
+                                <a href="https://www.mcpvp.com/@JoshuaPRO2013" class="player loser" wire:navigate.hover=""><span class="match-player-name">JoshuaPRO2013</span><span class="match-player-tier tier-color-label" data-tier-code="LT4" title="Sword tier">LT4</span></a>
+                            </div>
+
+                            <div class="col kit">
+                                <div class="kit-icon-wrap" data-title="Sword">
+                                    <img class="kit-icon" src="images/sword.png" alt="Sword kit">
+                                </div>
+                            </div>
+
+                            <div class="col result">
+                                <span class="score">3 - 2</span>
+                            </div>
+                        </li>
+                                    </ul>
+            </section>
+
+            <div class="home-well__divider" aria-hidden="true"></div>
+
+            <section class="feature-panels home-feature-panels" aria-label="Featured destinations">
+                <a href="https://www.mcpvp.com/tourney" class="feature-panel home-feature-panel tourneys" wire:navigate.hover="">
+                    <img src="images/tourney.png" alt="" class="feature-image" loading="lazy">
+                    <span class="feature-content">
+                        <i class="fa-solid fa-trophy feature-icon" aria-hidden="true"></i>
+                        <span class="feature-title">Tourneys</span>
+                        <span class="feature-subtitle">Compete For Cash Prizes</span>
+                    </span>
+                </a>
+
+                <a href="https://www.mcpvp.com/tiers" class="feature-panel home-feature-panel leaderboards" wire:navigate.hover="">
+                    <img src="images/leaderboards.png" alt="" class="feature-image" loading="lazy">
+                    <span class="feature-content">
+                        <i class="fa-solid fa-crown feature-icon" aria-hidden="true"></i>
+                        <span class="feature-title">Leaderboard</span>
+                        <span class="feature-subtitle">Check Your Ranking</span>
+                    </span>
+                </a>
+            </section>
+
+            <section class="recent-news" aria-labelledby="recent-news-title">
+                <div class="recent-news__divider" aria-hidden="true"></div>
+
+                <h2 id="recent-news-title" class="recent-news__title">Recent News</h2>
+
+                <div class="recent-news__grid">
+                    <article class="recent-news__card recent-news__card--kit">
+                        <a href="https://www.youtube.com/watch?v=O1vnIHboZRc" class="recent-news__media" target="_blank" rel="noopener noreferrer" aria-label="Watch Kit &amp; Gameplay Decisions on YouTube">
+                            <img src="images/kit-gameplay-decisions.avif" alt="" width="1024" height="576" loading="lazy">
+                        </a>
+
+                        <div class="recent-news__body">
+                            <div class="recent-news__tags" aria-label="Categories">
+                                <span class="recent-news__tag">#News</span>
+                                <span class="recent-news__tag">#MCPVP</span>
+                                <span class="recent-news__tag">#Kits</span>
+                            </div>
+
+                            <div class="recent-news__copy">
+                                <h3>Kit &amp; Gameplay Decisions</h3>
+                                <p>Watch our video for how our Kits &amp; Gameplay is going to work</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="recent-news__card recent-news__card--launch">
+                        <div class="recent-news__media">
+                            <img src="images/v1-website-launch.avif" alt="" width="1024" height="571" loading="lazy">
+                        </div>
+
+                        <div class="recent-news__body">
+                            <div class="recent-news__tags" aria-label="Categories">
+                                <span class="recent-news__tag">#MCPVP</span>
+                                <span class="recent-news__tag">#News</span>
+                            </div>
+
+                            <div class="recent-news__copy">
+                                <h3>V1 Website Launch</h3>
+                                <p>The industry-disruptive website is now LIVE!</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="recent-news__divider" aria-hidden="true"></div>
+            </section>
+
+            <section class="server-locations" aria-labelledby="server-locations-title">
+                <header class="server-locations__header">
+                    <p class="server-locations__eyebrow">OUR REGIONS</p>
+                    <div class="server-locations__title-row">
+                        <svg class="server-locations__title-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="6" rx="1"></rect>
+                            <rect x="3" y="14" width="18" height="6" rx="1"></rect>
+                            <path d="M7 7h.01M7 17h.01M17 7h2M17 17h2"></path>
+                        </svg>
+                        <h2 id="server-locations-title">Server Locations</h2>
+                    </div>
+                </header>
+
+                <div class="server-locations__content">
+                    <div class="server-locations__map-column">
+                        <div class="server-locations__map">
+                            <img src="images/server-locations-map.avif" alt="" width="1500" height="500" loading="lazy">
+                            <div class="server-locations__map-count">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path>
+                                </svg>
+                                <span>44 Locations</span>
+                            </div>
+                        </div>
+                        <p class="server-locations__caption">Play Anywhere. Queue From Anywhere.</p>
+                    </div>
+
+                    <ul class="server-locations__list" aria-label="MCPVP server regions">
+                                                    <li class="server-locations__region">
+                                <span class="server-locations__region-name">
+                                    <span class="server-locations__status" aria-hidden="true"></span>
+                                    <span>North America</span>
+                                </span>
+                                <span class="server-locations__metrics">
+                                    <span class="server-locations__metric server-locations__metric--servers">14 Servers</span>
+                                    <span class="server-locations__metric server-locations__metric--online">
+                                        <span class="server-locations__online-dot" aria-hidden="true"></span>
+                                        <span>146 Online</span>
+                                    </span>
+                                </span>
+                            </li>
+                                                    <li class="server-locations__region">
+                                <span class="server-locations__region-name">
+                                    <span class="server-locations__status" aria-hidden="true"></span>
+                                    <span>Europe</span>
+                                </span>
+                                <span class="server-locations__metrics">
+                                    <span class="server-locations__metric server-locations__metric--servers">12 Servers</span>
+                                    <span class="server-locations__metric server-locations__metric--online">
+                                        <span class="server-locations__online-dot" aria-hidden="true"></span>
+                                        <span>36 Online</span>
+                                    </span>
+                                </span>
+                            </li>
+                                                    <li class="server-locations__region">
+                                <span class="server-locations__region-name">
+                                    <span class="server-locations__status" aria-hidden="true"></span>
+                                    <span>Latin America</span>
+                                </span>
+                                <span class="server-locations__metrics">
+                                    <span class="server-locations__metric server-locations__metric--servers">5 Servers</span>
+                                    <span class="server-locations__metric server-locations__metric--online">
+                                        <span class="server-locations__online-dot" aria-hidden="true"></span>
+                                        <span>16 Online</span>
+                                    </span>
+                                </span>
+                            </li>
+                                                    <li class="server-locations__region">
+                                <span class="server-locations__region-name">
+                                    <span class="server-locations__status" aria-hidden="true"></span>
+                                    <span>Asia</span>
+                                </span>
+                                <span class="server-locations__metrics">
+                                    <span class="server-locations__metric server-locations__metric--servers">6 Servers</span>
+                                    <span class="server-locations__metric server-locations__metric--online">
+                                        <span class="server-locations__online-dot" aria-hidden="true"></span>
+                                        <span>68 Online</span>
+                                    </span>
+                                </span>
+                            </li>
+                                                    <li class="server-locations__region">
+                                <span class="server-locations__region-name">
+                                    <span class="server-locations__status" aria-hidden="true"></span>
+                                    <span>Middle East</span>
+                                </span>
+                                <span class="server-locations__metrics">
+                                    <span class="server-locations__metric server-locations__metric--servers">3 Servers</span>
+                                    <span class="server-locations__metric server-locations__metric--online">
+                                        <span class="server-locations__online-dot" aria-hidden="true"></span>
+                                        <span>9 Online</span>
+                                    </span>
+                                </span>
+                            </li>
+                                                    <li class="server-locations__region">
+                                <span class="server-locations__region-name">
+                                    <span class="server-locations__status" aria-hidden="true"></span>
+                                    <span>Africa</span>
+                                </span>
+                                <span class="server-locations__metrics">
+                                    <span class="server-locations__metric server-locations__metric--servers">1 Server</span>
+                                    <span class="server-locations__metric server-locations__metric--online">
+                                        <span class="server-locations__online-dot" aria-hidden="true"></span>
+                                        <span>0 Online</span>
+                                    </span>
+                                </span>
+                            </li>
+                                                    <li class="server-locations__region">
+                                <span class="server-locations__region-name">
+                                    <span class="server-locations__status" aria-hidden="true"></span>
+                                    <span>Oceania</span>
+                                </span>
+                                <span class="server-locations__metrics">
+                                    <span class="server-locations__metric server-locations__metric--servers">3 Servers</span>
+                                    <span class="server-locations__metric server-locations__metric--online">
+                                        <span class="server-locations__online-dot" aria-hidden="true"></span>
+                                        <span>40 Online</span>
+                                    </span>
+                                </span>
+                            </li>
+                                            </ul>
+                </div>
+            </section>
+            </div>
+        </div>
+
+    </div>
+
+    </main>
+
+<div x-persist="mcpvp-footer">
+    <footer class="footer">
+    <div class="footer-content">
+        <div class="footer-left">
+            <a href="https://www.mcpvp.com" class="footer-logo" aria-label="MCPVP home" wire:navigate.hover="">
+                <img src="images/LOGONEW.png" alt="MCPVP">
+            </a>
+
+            <div class="footer-legal">
+                <span class="footer-copyright">©</span>
+                <span>2026</span>
+                <span>Registered in the USA. All rights reserved. We are not affiliated with Mojang AB.</span>
+            </div>
+            <nav class="footer-policy-links" aria-label="Legal information">
+                <a href="https://www.mcpvp.com/privacy" wire:navigate.hover="">Privacy Policy</a>
+                <a href="https://www.mcpvp.com/terms" wire:navigate.hover="">Terms of Service</a>
+            </nav>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="https://www.mcpvp.com/tourney" wire:navigate.hover="">
+                <img class="footer-link__tourney-icon" src="images/footer-tourneys.png" alt="" aria-hidden="true">
+                <span>Tourneys</span>
+            </a>
+
+            <a href="https://www.mcpvp.com/about" wire:navigate.hover="">
+                <svg class="footer-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path class="footer-link__icon-fill" d="M0 1.125C0 .504.504 0 1.125 0S2.25.504 2.25 1.125 1.746 2.25 1.125 2.25 0 1.746 0 1.125Z" transform="translate(10.875 15.75)"></path>
+                    <path d="M3 6v-.75c1.657 0 3-1.176 3-2.625S4.657 0 3 0 0 1.176 0 2.625V3" transform="translate(9 7.5)"></path>
+                    <circle cx="12" cy="12" r="9"></circle>
+                </svg>
+                <span>About</span>
+            </a>
+
+                <a href="https://www.mcpvp.com/rules" wire:navigate.hover="">
+                    <svg class="footer-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M0 0h6M0 3h6" transform="translate(10.5 10.5)"></path>
+                        <rect x="3.75" y="3.75" width="16.5" height="16.5" rx=".75"></rect>
+                        <path d="M0 0v16.5" transform="translate(7.5 3.75)"></path>
+                    </svg>
+                    <span>Rules</span>
+                </a>
+
+
+            <a href="https://www.mcpvp.com/tiers" wire:navigate.hover="">
+                <svg class="footer-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="4.875" r="1.875"></circle>
+                    <circle cx="20.625" cy="7.5" r="1.875"></circle>
+                    <circle cx="3.375" cy="7.5" r="1.875"></circle>
+                    <path d="M6.695 0 3.693 6.905 0 2.36" transform="translate(4.557 6.595)"></path>
+                    <path d="M6.695 2.36 3.002 6.905 0 0" transform="translate(12.748 6.595)"></path>
+                    <path d="M0 0 1.462 8.774a.75.75 0 0 0 .74.626h12.229a.75.75 0 0 0 .74-.626L16.633 0" transform="translate(3.683 9.35)"></path>
+                </svg>
+                <span>Tiers</span>
+            </a>
+
+            <a href="https://www.mcpvp.com/servers" wire:navigate.hover="">
+                <svg class="footer-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <ellipse cx="12" cy="7.5" rx="8.25" ry="4.5"></ellipse>
+                    <path d="M0 0v4.5C0 6.985 3.694 9 8.25 9s8.25-2.015 8.25-4.5V0" transform="translate(3.75 7.5)"></path>
+                    <path d="M0 0v4.5C0 6.985 3.694 9 8.25 9s8.25-2.015 8.25-4.5V0" transform="translate(3.75 12)"></path>
+                </svg>
+                <span>Servers</span>
+            </a>
+
+            <a href="https://www.mcpvp.com/support" wire:navigate.hover="">
+                <svg class="footer-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M0 0c.414 0 .75.336.75.75V4.5c0 .414.336.75.75.75" transform="translate(11.25 11.25)"></path>
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <circle class="footer-link__icon-fill" cx="11.625" cy="7.875" r="1.125"></circle>
+                </svg>
+                <span>Support</span>
+            </a>
+        </nav>
+    </div>
+</footer>
+</div>
+
+        <script>
+            window.MCPVPPage.whenReady(() => {
+                const homeCountdown = document.querySelector('[data-home-top-countdown]');
+                const homeTopPlayers = document.querySelector('[data-home-top-players]');
+
+                if (homeCountdown && homeTopPlayers && homeCountdown.dataset.ready !== 'true') {
+                    homeCountdown.dataset.ready = 'true';
+
+                    const target = Date.parse(homeCountdown.dataset.target);
+                    const announcement = document.querySelector('[data-home-countdown-announcement]');
+                    const values = Object.fromEntries(
+                        [...homeCountdown.querySelectorAll('[data-home-countdown-value]')].map((element) => [
+                            element.dataset.homeCountdownValue,
+                            element,
+                        ])
+                    );
+                    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    let countdownInterval = null;
+                    let revealStarted = false;
+
+                    const setCountdownValue = (unit, value) => {
+                        const element = values[unit];
+                        const nextValue = String(value).padStart(2, '0');
+
+                        if (!element || element.textContent === nextValue) {
+                            return;
+                        }
+
+                        element.textContent = nextValue;
+                        element.classList.remove('is-changing');
+                        void element.offsetWidth;
+                        element.classList.add('is-changing');
+                    };
+
+                    const revealTopPlayers = () => {
+                        if (revealStarted) {
+                            return;
+                        }
+
+                        revealStarted = true;
+                        window.clearInterval(countdownInterval);
+                        homeCountdown.classList.add('is-leaving');
+
+                        window.setTimeout(() => {
+                            homeCountdown.hidden = true;
+                            homeTopPlayers.hidden = false;
+                            homeTopPlayers.classList.add('top-players--revealed');
+
+                            if (announcement) {
+                                announcement.textContent = 'Top Players are now available.';
+                            }
+                        }, reduceMotion ? 0 : 220);
+                    };
+
+                    const updateHomeCountdown = () => {
+                        if (!homeCountdown.isConnected) {
+                            window.clearInterval(countdownInterval);
+                            return false;
+                        }
+
+                        const remainingSeconds = Math.max(0, Math.ceil((target - Date.now()) / 1000));
+
+                        setCountdownValue('days', Math.floor(remainingSeconds / 86400));
+                        setCountdownValue('hours', Math.floor((remainingSeconds % 86400) / 3600));
+                        setCountdownValue('minutes', Math.floor((remainingSeconds % 3600) / 60));
+                        setCountdownValue('seconds', remainingSeconds % 60);
+
+                        if (remainingSeconds === 0) {
+                            revealTopPlayers();
+                            return false;
+                        }
+
+                        return true;
+                    };
+
+                    if (updateHomeCountdown()) {
+                        countdownInterval = window.setInterval(updateHomeCountdown, 1000);
+                    }
+                }
+
+                const skinImages = document.querySelectorAll('[data-skin-url]');
+
+                skinImages.forEach((img) => {
+                    const fallbackSrc = img.getAttribute('src');
+                    const skinUrl = img.dataset.skinUrl;
+
+                    const loadingClass = img.classList.contains('podium-avatar')
+                        ? 'podium-avatar--loading'
+                        : 'skin-avatar--loading';
+
+                    img.classList.add(loadingClass);
+
+                    if (!skinUrl || !window.SkinRenderAPI) {
+                        img.classList.remove(loadingClass);
+                        return;
+                    }
+
+                    const showImage = (src, allowFallback = true) => {
+                        const pending = new Image();
+
+                        pending.onload = () => {
+                            img.src = src;
+                            img.classList.remove(loadingClass);
+                        };
+
+                        pending.onerror = () => {
+                            if (allowFallback && src !== fallbackSrc) {
+                                showImage(fallbackSrc, false);
+                            } else {
+                                img.src = fallbackSrc;
+                                img.classList.remove(loadingClass);
+                            }
+                        };
+
+                        pending.src = src;
+                    };
+
+                    const cropRatio = parseFloat(img.dataset.cropRatio);
+                    const renderOptions = { pose: 'pose1', frame: 'upper' };
+
+                    if (!Number.isNaN(cropRatio)) {
+                        renderOptions.cropRatio = cropRatio;
+                    }
+
+                    window.SkinRenderAPI.renderSkin(skinUrl, renderOptions)
+                        .then((dataUrl) => {
+                            showImage(dataUrl);
+                        })
+                        .catch((error) => {
+                            console.error('Failed to render skin', error);
+                            showImage(fallbackSrc);
+                        });
+                });
+
+                const leaderboardSwitch = document.querySelector('.home-leaderboard-switch');
+
+                if (!leaderboardSwitch || leaderboardSwitch.dataset.ready === 'true') {
+                    return;
+                }
+
+                leaderboardSwitch.dataset.ready = 'true';
+
+                const leaderboardButtons = [...leaderboardSwitch.querySelectorAll('[data-home-leaderboard-version]')];
+                const leaderboardPanels = [...document.querySelectorAll('[data-home-leaderboard-panel]')];
+                const fullLeaderboardLink = document.querySelector('[data-home-leaderboard-link]');
+
+                const selectLeaderboard = (version) => {
+                    leaderboardButtons.forEach((button) => {
+                        const isActive = button.dataset.homeLeaderboardVersion === version;
+                        button.classList.toggle('is-active', isActive);
+                        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                    });
+
+                    leaderboardPanels.forEach((panel) => {
+                        panel.hidden = panel.dataset.homeLeaderboardPanel !== version;
+                    });
+
+                    if (fullLeaderboardLink) {
+                        const targetUrl = version === 'legacy'
+                            ? fullLeaderboardLink.dataset.legacyUrl
+                            : fullLeaderboardLink.dataset.betaUrl;
+
+                        if (targetUrl) {
+                            fullLeaderboardLink.href = targetUrl;
+                        }
+                    }
+                };
+
+                leaderboardButtons.forEach((button) => {
+                    button.addEventListener('click', () => {
+                        selectLeaderboard(button.dataset.homeLeaderboardVersion);
+                    });
+                });
+            });
+            window.MCPVPPage.whenReady(() => window.MCPVPHomeMotion?.mount());
+        </script>
+    
+<script src="js/three.min.js" defer="" data-navigate-once=""></script>
+<script src="js/skin-renderer.js" defer="" data-navigate-once=""></script>
+<script src="js/search-player-skins.js" defer="" data-navigate-once=""></script>
+<script src="js/client-download.js" defer="" data-navigate-once=""></script>
+<script src="js/passkeys.js" defer="" data-navigate-once=""></script>
+<script src="js/staff-dashboard.js" defer="" data-navigate-once=""></script>
+<script src="js/support-composer.js" defer="" data-navigate-once=""></script>
+<script src="js/livewire.min.js" data-csrf="faPkrJxYADZd4xxawHWGw0oBQxwj5fuD6Y37qg3j" data-module-url="https://www.mcpvp.com/livewire-33aad490" data-update-uri="https://www.mcpvp.com/livewire-33aad490/update" data-navigate-once="true"></script>
+
+
+
 </body></html>
