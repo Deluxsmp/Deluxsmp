@@ -1,0 +1,30 @@
+/* Navigation spacing with centered brand and existing MCPVP icons. */
+@media (min-width: 901px) {
+  .navbar .container { padding-top: 30px; padding-bottom: 24px; }
+  .navbar .navbar-content { height: 47px; padding-inline: 49px; border-radius: 12px; }
+  .navbar .nav-left { gap: clamp(24px, 4vw, 60px); }
+  .navbar .nav-right { gap: clamp(20px, 3.4vw, 50px); }
+  .navbar .nav-link { padding-inline: 0; height: 30px; font-size: 16px; }
+  .navbar .nav-link::before, .navbar .nav-link::after { left: 0; right: 0; }
+  .navbar .nav-center { transform: translate(-50%, -50%); }
+  .navbar .nav-center .logo { box-sizing: border-box; width: 220px; height: 74px; padding: 10px 20px; border-radius: 6px; justify-content: center; }
+  .navbar .nav-center .logo-img { width: 180px; height: auto !important; }
+  .navbar .btn-signin { height: 30px; min-width: 120px; padding-inline: 16px; font-size: 16px; justify-content: center; }
+  .navbar .search-container { margin-top: 0; padding-top: 6px; padding-bottom: 12px; }
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .navbar .navbar-content { padding-inline: 24px; }
+  .navbar .nav-left, .navbar .nav-right { gap: 20px; }
+  .navbar .nav-link, .navbar .btn-signin { font-size: 14px; }
+  .navbar .nav-center .logo { width: 174px; height: 64px; padding: 10px 14px; }
+  .navbar .nav-center .logo-img { width: 144px; }
+  .navbar .btn-signin { min-width: 100px; }
+}
+
+/* Fine navigation indicator, shared by hover, keyboard focus and active page. */
+.navbar .nav-link::before,
+.navbar .nav-link.active::after {
+  height: 1px;
+}
+
+.top-players .top-list-item .avatar { position:relative; left:12px; }
