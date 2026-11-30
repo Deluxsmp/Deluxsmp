@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a14">
+<title>VORTEX TIER | Competitive Rankings</title>
+<meta name="description" content="Vortex Tier — competitive Minecraft player tiers, rankings and gamemodes.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap');
+:root{--bg:#080912;--panel:#101222;--panel2:#15182b;--line:#292d49;--muted:#9298b5;--text:#f5f6ff;--purple:#9874ff;--cyan:#62e6ff;--glow:0 0 35px #8b67ff25}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#30205c 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#090a14eF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font:900 20px Orbitron,sans-serif;letter-spacing:1.5px}
+.brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--purple),#5140bd);display:grid;place-items:center;box-shadow:0 0 24px #9874ff55;font:900 21px Orbitron}
+.brand span:last-child{color:#c5b5ff}.navlinks{display:flex;gap:24px;color:#b8bdd4;font-size:13px;font-weight:700}.navlinks a:hover{color:white}
+.nav-cta{padding:11px 17px;border:1px solid #9874ff88;border-radius:10px;background:#9874ff18;color:#d9ceff;font-size:12px;font-weight:800}
+.hero{padding:78px 0 52px;text-align:center;position:relative}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #9874ff55;background:#9874ff13;padding:8px 13px;border-radius:30px;color:#c8b8ff;font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.dot{width:7px;height:7px;background:#7cf0bc;border-radius:50%;box-shadow:0 0 12px #7cf0bc}
+h1{font:900 clamp(42px,8vw,78px)/1.05 Orbitron,sans-serif;letter-spacing:-3px;margin:22px 0 14px}h1 em{font-style:normal;background:linear-gradient(90deg,#a58aff,#62e6ff);background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:15px;line-height:1.8;max-width:610px;margin:0 auto}
+.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:27px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:11px;padding:13px 19px;font-weight:800;font-size:12px;background:#ffffff08}.btn.primary{background:linear-gradient(100deg,#8b69f4,#6750cf);border:0;box-shadow:0 8px 30px #7658e544}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:15px auto 0;max-width:700px}.stat{padding:17px;background:#ffffff06;border:1px solid #ffffff12;border-radius:14px}.stat strong{display:block;font:800 23px Orbitron;color:#d3c7ff}.stat span{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
+section{padding:37px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:19px}.kicker{color:#a995ff;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:900}.section-head h2{font:800 25px Orbitron;margin:7px 0 0}.section-head p{color:var(--muted);font-size:12px;margin:8px 0 0}
+.panel{background:linear-gradient(145deg,#14172a,#0e1020);border:1px solid var(--line);border-radius:17px;box-shadow:var(--glow)}
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tier-card{padding:17px;border-radius:13px;background:#ffffff05;border:1px solid #ffffff12;transition:.2s;position:relative;overflow:hidden}
+.tier-card:hover{transform:translateY(-3px);border-color:#9874ff88;background:#9874ff0c}
+.tier-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tier)}
+.tier-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.tier-code{font:900 19px Orbitron;color:var(--tier)}.tier-name{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.tier-desc{font-size:11px;color:#a7adc7;margin-top:9px;line-height:1.6}
+.t1{--tier:#f5d45c}.t2{--tier:#aabbd5}.t3{--tier:#ed994e}.t4{--tier:#8bcf83}.t5{--tier:#619be8}.t6{--tier:#a18a79}.unranked{--tier:#9aa0b5}
+.mode-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mode{padding:18px;border:1px solid var(--line);border-radius:14px;background:#ffffff05}.mode-icon{width:37px;height:37px;border-radius:11px;background:#9874ff20;color:#c4b2ff;display:grid;place-items:center;font-size:18px;margin-bottom:13px}.mode strong{font-size:13px}.mode p{font-size:10px;color:var(--muted);line-height:1.6;margin:6px 0 0}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.search{flex:1;min-width:200px;padding:12px 14px;border:1px solid var(--line);background:#090b17;color:white;border-radius:10px;outline:none;font:inherit;font-size:12px}.search:focus{border-color:#9874ff}.filter{padding:12px;border-radius:10px;border:1px solid var(--line);background:#101222;color:#d8d9e9;font-weight:700;font-size:11px}
+.leaderboard{overflow:hidden}.table{width:100%;border-collapse:collapse;text-align:left}.table th{font-size:9px;color:#858ba8;letter-spacing:1.3px;text-transform:uppercase;background:#ffffff05;padding:15px}.table td{padding:15px;border-top:1px solid #ffffff0c;font-size:12px;color:#d9dced}.empty{text-align:center;padding:45px 15px;color:var(--muted)}.empty b{display:block;color:#e6e4ff;font-size:14px;margin-bottom:7px}.empty span{font-size:11px}
+.footer{border-top:1px solid #ffffff12;margin-top:42px;padding:25px 0 35px;color:#777e9d;font-size:10px}.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer b{font-family:Orbitron;color:#c4b4ff;letter-spacing:1px}
+@media(max-width:760px){.navlinks{display:none}.hero{padding:58px 0 38px}.tier-grid{grid-template-columns:repeat(2,1fr)}.mode-grid{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}.stats{gap:8px}.stat{padding:13px 5px}.stat strong{font-size:18px}}
+@media(max-width:430px){.tier-grid{grid-template-columns:1fr}.mode-grid{grid-template-columns:1fr 1fr}h1{letter-spacing:-2px}.table th,.table td{padding:12px 8px;font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="brand-mark">V</span><span>VORTEX TIER</span></a>
+<nav class="navlinks"><a href="#tiers">TIERS</a><a href="#modes">GAMEMODES</a><a href="#rankings">RANKINGS</a></nav>
+<a class="nav-cta" href="#rankings">VIEW RANKINGS ↗</a>
+</div></header>
+<main id="home">
+<div class="wrap">
+<div class="hero">
+<div class="eyebrow"><span class="dot"></span> COMPETITIVE TIER NETWORK</div>
+<h1>VORTEX <em>TIER</em></h1>
+<p>A competitive Minecraft tiering hub. Explore the tier system, browse supported gamemodes and keep track of player rankings — all in one place.</p>
+<div class="hero-actions"><a class="btn primary" href="#tiers">EXPLORE TIERS ↓</a><a class="btn" href="#rankings">PLAYER RANKINGS ↗</a></div>
+<div class="stats"><div class="stat"><strong>6</strong><span>Tier Levels</span></div><div class="stat"><strong>18</strong><span>Tier Divisions</span></div><div class="stat"><strong>1</strong><span>Unified Page</span></div></div>
+</div>
+<section id="tiers">
+<div class="section-head"><div><div class="kicker">Ranking System</div><h2>Tier List</h2><p>All tier divisions displayed together, from the highest to the lowest level.</p></div></div>
+<div class="panel" style="padding:16px"><div class="tier-grid" id="tierGrid">
+<div class="tier-card t1"><div class="tier-top"><span class="tier-code">HT1</span><span class="tier-name">High Tier 1</span></div><div class="tier-desc">Highest division within Tier 1.</div></div>
+<div class="tier-card t1"><div class="tier-top"><span class="tier-code">MT1</span><span class="tier-name">Mid Tier 1</span></div><div class="tier-desc">Middle division within Tier 1.</div></div>
+<div class="tier-card t1"><div class="tier-top"><span class="tier-code">LT1</span><span class="tier-name">Low Tier 1</span></div><div class="tier-desc">Entry division within Tier 1.</div></div>
+<div class="tier-card t2"><div class="tier-top"><span class="tier-code">HT2</span><span class="tier-name">High Tier 2</span></div><div class="tier-desc">Highest division within Tier 2.</div></div>
+<div class="tier-card t2"><div class="tier-top"><span class="tier-code">MT2</span><span class="tier-name">Mid Tier 2</span></div><div class="tier-desc">Middle division within Tier 2.</div></div>
+<div class="tier-card t2"><div class="tier-top"><span class="tier-code">LT2</span><span class="tier-name">Low Tier 2</span></div><div class="tier-desc">Entry division within Tier 2.</div></div>
+<div class="tier-card t3"><div class="tier-top"><span class="tier-code">HT3</span><span class="tier-name">High Tier 3</span></div><div class="tier-desc">Highest division within Tier 3.</div></div>
+<div class="tier-card t3"><div class="tier-top"><span class="tier-code">MT3</span><span class="tier-name">Mid Tier 3</span></div><div class="tier-desc">Middle division within Tier 3.</div></div>
+<div class="tier-card t3"><div class="tier-top"><span class="tier-code">LT3</span><span class="tier-name">Low Tier 3</span></div><div class="tier-desc">Entry division within Tier 3.</div></div>
+<div class="tier-card t4"><div class="tier-top"><span class="tier-code">HT4</span><span class="tier-name">High Tier 4</span></div><div class="tier-desc">Highest division within Tier 4.</div></div>
+<div class="tier-card t4"><div class="tier-top"><span class="tier-code">MT4</span><span class="tier-name">Mid Tier 4</span></div><div class="tier-desc">Middle division within Tier 4.</div></div>
+<div class="tier-card t4"><div class="tier-top"><span class="tier-code">LT4</span><span class="tier-name">Low Tier 4</span></div><div class="tier-desc">Entry division within Tier 4.</div></div>
+<div class="tier-card t5"><div class="tier-top"><span class="tier-code">HT5</span><span class="tier-name">High Tier 5</span></div><div class="tier-desc">Highest division within Tier 5.</div></div>
+<div class="tier-card t5"><div class="tier-top"><span class="tier-code">MT5</span><span class="tier-name">Mid Tier 5</span></div><div class="tier-desc">Middle division within Tier 5.</div></div>
+<div class="tier-card t5"><div class="tier-top"><span class="tier-code">LT5</span><span class="tier-name">Low Tier 5</span></div><div class="tier-desc">Entry division within Tier 5.</div></div>
+<div class="tier-card t6"><div class="tier-top"><span class="tier-code">HT6</span><span class="tier-name">High Tier 6</span></div><div class="tier-desc">Highest division within Tier 6.</div></div>
+<div class="tier-card t6"><div class="tier-top"><span class="tier-code">MT6</span><span class="tier-name">Mid Tier 6</span></div><div class="tier-desc">Middle division within Tier 6.</div></div>
+<div class="tier-card t6"><div class="tier-top"><span class="tier-code">LT6</span><span class="tier-name">Low Tier 6</span></div><div class="tier-desc">Entry division within Tier 6.</div></div>
+<div class="tier-card unranked"><div class="tier-top"><span class="tier-code">UNRANKED</span><span class="tier-name">Not Ranked</span></div><div class="tier-desc">Players without an assigned tier.</div></div>
+</div></div>
+</section>
+<section id="modes">
+<div class="section-head"><div><div class="kicker">Competitive Categories</div><h2>Game Modes</h2><p>Mode directory is presented on this same page.</p></div></div>
+<div class="mode-grid">
+<div class="mode"><div class="mode-icon">⚔</div><strong>Sword</strong><p>Close-combat PvP tier category.</p></div>
+<div class="mode"><div class="mode-icon">🪓</div><strong>Axe</strong><p>Axe-based combat and mechanics.</p></div>
+<div class="mode"><div class="mode-icon">◇</div><strong>Crystal</strong><p>Crystal PvP skill category.</p></div>
+<div class="mode"><div class="mode-icon">✦</div><strong>UHC</strong><p>Survival-based competitive PvP.</p></div>
+<div class="mode"><div class="mode-icon">🛡</div><strong>SMP</strong><p>SMP combat and player rankings.</p></div>
+<div class="mode"><div class="mode-icon">⚡</div><strong>Pot</strong><p>Potion-based PvP category.</p></div>
+<div class="mode"><div class="mode-icon">⌁</div><strong>Mace</strong><p>Mace combat category.</p></div>
+<div class="mode"><div class="mode-icon">＋</div><strong>More</strong><p>Additional modes can be added here.</p></div>
+</div>
+</section>
+<section id="rankings">
+<div class="section-head"><div><div class="kicker">Player Directory</div><h2>Player Rankings</h2><p>Search and filter the player list. Add official player data when available.</p></div></div>
+<div class="panel leaderboard">
+<div style="padding:15px;display:flex;gap:10px;flex-wrap:wrap"><input class="search" id="playerSearch" type="search" placeholder="Search player or tier..." aria-label="Search player rankings"><select class="filter" id="tierFilter" aria-label="Filter by tier"><option value="all">All Tiers</option><option>HT1</option><option>MT1</option><option>LT1</option><option>HT2</option><option>MT2</option><option>LT2</option><option>HT3</option><option>MT3</option><option>LT3</option><option>HT4</option><option>MT4</option><option>LT4</option><option>HT5</option><option>MT5</option><option>LT5</option><option>HT6</option><option>MT6</option><option>LT6</option><option>UNRANKED</option></select></div>
+<table class="table"><thead><tr><th>Rank</th><th>Player</th><th>Tier</th><th>Points</th></tr></thead><tbody id="playerRows"><tr><td colspan="4"><div class="empty"><b>No player data added yet</b><span>Player rankings will appear here once official Vortex Tier data is added.</span></div></td></tr></tbody></table>
+</div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span><b>VORTEX TIER</b> · Competitive Minecraft Tier Network</span><span>All sections · One main page</span></div></footer>
+<script>
+const search=document.getElementById('playerSearch'), filter=document.getElementById('tierFilter');
+function filterTierCards(){const q=search.value.toLowerCase();document.querySelectorAll('.tier-card').forEach(card=>{card.style.display=card.innerText.toLowerCase().includes(q)?'':'none'});}
+search.addEventListener('input',filterTierCards);
+filter.addEventListener('change',()=>{const q=search.value.toLowerCase();document.querySelectorAll('.tier-card').forEach(card=>{const tier=card.querySelector('.tier-code').textContent;card.style.display=(filter.value==='all'||tier===filter.value)&&card.innerText.toLowerCase().includes(q)?'':'none'});});
+</script>
+</body>
+</html>
